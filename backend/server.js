@@ -18,10 +18,7 @@ const app = express();
 // CORS configuration - Production
 app.use(cors({
   origin: [
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-    'https://finance-tracker-frontend.vercel.app',
-    'https://finance-tracker-agent99.vercel.app'
+    '*'
   ],
   credentials: true
 }));
