@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { userAPI, authAPI } from '../services/api';
+import { userAPI, authAPI } from '../services/api'; // This should work now
 
 const Profile = () => {
   const { user, logout } = useAuth();
@@ -31,7 +31,6 @@ const Profile = () => {
       setProfile({ ...profile, name: response.data.name });
       setMessage('Profile updated successfully!');
       
-      // Auto clear message after 3 seconds
       setTimeout(() => setMessage(''), 3000);
     } catch (error) {
       console.error('Profile update error:', error);
@@ -70,7 +69,6 @@ const Profile = () => {
         confirmPassword: '',
       });
       
-      // Auto clear message after 3 seconds
       setTimeout(() => setMessage(''), 3000);
     } catch (error) {
       console.error('Password change error:', error);
