@@ -10,19 +10,35 @@ import userRoutes from './routes/userRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
 
 dotenv.config();
-
 connectDB();
 
 const app = express();
 
-// CORS configuration - Production
-app.use(cors({
-  origin: [
-    '*'
-  ],
-  credentials: true
-}));
+// ----------------------
+// CORS FIX (FINAL WORKING)
+// ----------------------
+const allowedOrigins = [
+  "https://finance-tracker-u3j8-o5nfhqj4e-awsiyan-waghes-projects.vercel.app",
+  "http://localhost:5173"
+];
 
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (allowedOrigins.includes(origin)) {
+    res.header("Access-Control-Allow-Origin", origin);
+  }
+
+  res.header("Access-Control-Allow-Credentials", "true");
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+  next();
+});
+
+// Body parser
 app.use(express.json());
 
 // Routes
@@ -52,7 +68,6 @@ app.get('/', (req, res) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-
 app.listen(PORT, () => {
-  console.log(`✅ Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
