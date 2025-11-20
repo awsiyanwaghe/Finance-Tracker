@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import SignIn from './pages/SignIn';
-import SignUp from './pages/SignUp';
+import SignUp from "./pages/Signup";
 import ForgotPassword from './pages/ForgotPassword';
 import ResetWithOtp from './pages/ResetWithOtp';
 import Home from './pages/Home';
